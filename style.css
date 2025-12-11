@@ -1,0 +1,187 @@
+/* ==================================== */
+/* 1. DEFINISI VARIABEL WARNA (FITUR MUDAH UBAH) */
+/* ==================================== */
+:root {
+    /* Warna Dasar */
+    --black-primary: #121212; /* Hitam Sangat Gelap (Latar Belakang) */
+    --black-secondary: #1e1e1e; /* Hitam Agak Terang (Kartu/Konten) */
+    --gold-primary: #FFD700; /* Emas Murni */
+    --gold-accent: #B8860B; /* Emas Gelap (Aksen) */
+    --text-light: #f0f0f0; /* Teks Utama (Putih Keabu-abuan) */
+    --text-dark: #333333; /* Teks pada elemen terang */
+
+    /* Fitur Jarak dan Bayangan */
+    --spacing-md: 1.5rem;
+    --border-radius: 8px;
+    --box-shadow-elevate: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --box-shadow-gold-glow: 0 0 10px var(--gold-primary);
+}
+
+/* ==================================== */
+/* 2. STYLE DASAR & TEMA LATAR BELAKANG */
+/* ==================================== */
+body {
+    background-color: var(--black-primary);
+    color: var(--text-light);
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.5s ease;
+}
+
+/* Teks dan Heading */
+h1, h2, h3, h4 {
+    color: var(--gold-primary);
+    text-shadow: 1px 1px 2px var(--black-secondary);
+    margin-top: var(--spacing-md);
+}
+
+/* Link */
+a {
+    color: var(--gold-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: var(--gold-accent);
+    text-decoration: underline;
+}
+
+/* ==================================== */
+/* 3. FITUR KOMPONEN UTAMA (Kartu, Konten) */
+/* ==================================== */
+
+/* Kontainer Utama (Card/Section) */
+.card-container {
+    background-color: var(--black-secondary);
+    padding: var(--spacing-md);
+    margin: var(--spacing-md) auto;
+    max-width: 900px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-elevate);
+    border: 1px solid var(--gold-accent);
+}
+
+/* Garis Pembatas Aksen Emas */
+.separator-gold {
+    height: 1px;
+    background-color: var(--gold-accent);
+    margin: 20px 0;
+    opacity: 0.5;
+}
+
+/* ==================================== */
+/* 4. FITUR INTERAKTIF (Tombol, Input) */
+/* ==================================== */
+
+/* Tombol Dasar (Elegan) */
+.btn-gold {
+    background-color: var(--gold-primary);
+    color: var(--black-primary); /* Teks hitam pada latar emas */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.btn-gold:hover {
+    background-color: var(--gold-accent);
+    transform: translateY(-2px); /* Efek terangkat */
+}
+
+/* Tombol Outline (Premium) */
+.btn-outline-gold {
+    background: transparent;
+    color: var(--gold-primary);
+    border: 2px solid var(--gold-primary);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-outline-gold:hover {
+    background-color: var(--gold-primary);
+    color: var(--black-primary);
+    box-shadow: var(--box-shadow-gold-glow); /* Efek Cahaya Emas */
+}
+
+/* Input Form */
+input[type="text"], input[type="email"], textarea {
+    background-color: var(--black-secondary);
+    color: var(--text-light);
+    border: 1px solid var(--gold-accent);
+    padding: 10px;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    transition: border-color 0.3s ease;
+}
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    border-color: var(--gold-primary);
+    outline: none;
+    box-shadow: 0 0 5px var(--gold-primary);
+}
+
+/* ==================================== */
+/* 5. FITUR MODERN (Navigasi & Hover) */
+/* ==================================== */
+
+/* Navigasi Bar (Header Sticky) */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.9); /* Transparansi rendah */
+    padding: 15px var(--spacing-md);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar a {
+    margin-left: var(--spacing-md);
+    font-size: 1.1em;
+    font-weight: 500;
+}
+.logo {
+    color: var(--gold-primary);
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* Efek Hover Pada List/Tabel */
+.hover-item {
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.hover-item:hover {
+    background-color: var(--black-secondary);
+    border-left: 3px solid var(--gold-primary);
+}
+
+/* ==================================== */
+/* 6. RESPONSIF DASAR (FITUR MOBILE) */
+/* ==================================== */
+@media (max-width: 768px) {
+    body {
+        font-size: 90%;
+    }
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding-bottom: 10px;
+    }
+    .navbar a {
+        margin: 5px 10px;
+    }
+    .container {
+        width: 95%;
+        margin: 15px auto;
+    }
+}
